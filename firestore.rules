@@ -1,0 +1,176 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Core authentication check
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Platform administrator check
+    // Verified by presence in /admins/{uid} or explicit admin role in /users/{uid}
+    function isAdmin() {
+      return isAuthenticated() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        )
+      );
+    }
+
+    // Check if user is the authorized owner of a specific shop
+    function isShopOwner(shopId) {
+      return isAuthenticated() && (
+        isAdmin() || (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.shopId == shopId &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'shop_owner' &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'ACTIVE'
+        )
+      );
+    }
+
+    // Check if the shop document itself is marked ACTIVE
+    function isShopActive(shopId) {
+      return isAdmin() || (
+        exists(/databases/$(database)/documents/shops/$(shopId)) &&
+        get(/databases/$(database)/documents/shops/$(shopId)).data.status == 'ACTIVE'
+      );
+    }
+
+    // Combined tenant authorization check
+    function canAccessShopData(shopId) {
+      return isShopOwner(shopId) && isShopActive(shopId);
+    }
+
+    // -------------------------------------------------------------
+    // 1. ADMINS COLLECTION
+    // Platform-level access control list
+    // -------------------------------------------------------------
+    match /admins/{adminId} {
+      allow read: if isAuthenticated() && (request.auth.uid == adminId || isAdmin());
+      // Platform admin can create, or allow initial bootstrap for the configured admin account
+      allow create: if isAuthenticated() && (
+        isAdmin() || 
+        (request.auth.uid == adminId && request.auth.token.email == "admin@dukaankhata.com")
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------
+    // 2. USERS COLLECTION
+    // Profile and role management
+    // -------------------------------------------------------------
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      // Platform admin can create users, or allow initial admin profile creation
+      allow create: if isAdmin() || (
+        isAuthenticated() && request.auth.uid == userId &&
+        (request.resource.data.role != 'admin' || request.auth.token.email == "admin@dukaankhata.com")
+      );
+      allow update: if isAdmin() || (
+        isAuthenticated() && request.auth.uid == userId &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.shopId == resource.data.shopId &&
+        request.resource.data.status == resource.data.status
+      );
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------
+    // 3. SHOPS COLLECTION
+    // Tenant definitions & metadata
+    // -------------------------------------------------------------
+    match /shops/{shopId} {
+      // Read: Admins can read all shops; shop owners can read their active shop
+      allow read: if isAdmin() || (
+        isAuthenticated() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.shopId == shopId
+      );
+      // Create: Admin only
+      allow create: if isAdmin();
+      // Update: Admins can update any field.
+      // Shop owners can ONLY update operational profile fields, never status/ownerUid/id/createdAt!
+      allow update: if isAdmin() || (
+        canAccessShopData(shopId) &&
+        request.resource.data.status == resource.data.status &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.createdAt == resource.data.createdAt
+      );
+      allow delete: if isAdmin();
+
+      // -----------------------------------------------------------
+      // 3.1 CUSTOMERS SUBCOLLECTION
+      // shops/{shopId}/customers/{customerId}
+      // -----------------------------------------------------------
+      match /customers/{customerId} {
+        allow read: if canAccessShopData(shopId);
+        allow create: if canAccessShopData(shopId) &&
+          request.resource.data.name is string &&
+          request.resource.data.name.size() > 0 &&
+          request.resource.data.shopId == shopId;
+        allow update: if canAccessShopData(shopId) &&
+          request.resource.data.shopId == resource.data.shopId;
+        allow delete: if isAdmin();
+      }
+
+      // -----------------------------------------------------------
+      // 3.2 PRODUCTS SUBCOLLECTION
+      // shops/{shopId}/products/{productId}
+      // -----------------------------------------------------------
+      match /products/{productId} {
+        allow read: if canAccessShopData(shopId);
+        allow create: if canAccessShopData(shopId) &&
+          request.resource.data.name is string &&
+          request.resource.data.price is number &&
+          request.resource.data.price >= 0 &&
+          request.resource.data.shopId == shopId;
+        allow update: if canAccessShopData(shopId) &&
+          request.resource.data.shopId == resource.data.shopId &&
+          request.resource.data.price is number &&
+          request.resource.data.price >= 0;
+        allow delete: if canAccessShopData(shopId);
+      }
+
+      // -----------------------------------------------------------
+      // 3.3 BILLS SUBCOLLECTION
+      // shops/{shopId}/bills/{billId}
+      // -----------------------------------------------------------
+      match /bills/{billId} {
+        allow read: if canAccessShopData(shopId);
+        allow create: if canAccessShopData(shopId) &&
+          request.resource.data.shopId == shopId &&
+          request.resource.data.grandTotal is number &&
+          request.resource.data.grandTotal >= 0 &&
+          request.resource.data.paidAmount is number &&
+          request.resource.data.paidAmount >= 0 &&
+          request.resource.data.creditAmount is number &&
+          request.resource.data.creditAmount >= 0;
+        allow update: if isAdmin();
+        allow delete: if isAdmin();
+      }
+
+      // -----------------------------------------------------------
+      // 3.4 LEDGER TRANSACTIONS SUBCOLLECTION
+      // shops/{shopId}/ledger_transactions/{transactionId}
+      // IMMUTABLE FINANCIAL LEDGER
+      // -----------------------------------------------------------
+      match /ledger_transactions/{transactionId} {
+        allow read: if canAccessShopData(shopId);
+        // Transactions are strictly APPEND-ONLY
+        // Amount must be strictly greater than zero!
+        allow create: if canAccessShopData(shopId) &&
+          request.resource.data.shopId == shopId &&
+          request.resource.data.amount is number &&
+          request.resource.data.amount > 0 &&
+          (request.resource.data.transactionType == 'CREDIT' || request.resource.data.transactionType == 'PAYMENT');
+        // Ledger records can NEVER be modified or deleted by a shopkeeper!
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}
