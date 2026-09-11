@@ -25,6 +25,8 @@ export interface Shop {
 export interface User {
   id: string; // Matches Firebase Auth UID
   email: string;
+  name?: string;
+  bio?: string;
   phone?: string;
   role: UserRole;
   shopId?: string; // Present for shop_owner

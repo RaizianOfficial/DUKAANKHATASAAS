@@ -4,6 +4,10 @@ import {
   signInWithEmailAndPassword,
   signOut,
   createUserWithEmailAndPassword,
+  updatePassword,
+  updateProfile,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   type User as FirebaseUser,
 } from 'firebase/auth';
 import {
@@ -32,6 +36,8 @@ interface AuthContextType {
   bootstrapAdmin: (email: string, pass: string) => Promise<void>;
   checkBootstrapStatus: () => Promise<boolean>;
   refreshShop: () => Promise<void>;
+  updateAdminProfile: (data: { name?: string; bio?: string; phone?: string }) => Promise<void>;
+  changeAdminPassword: (currentPassword: string, newPassword: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -66,12 +72,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // 1. Check if user is in /admins/{uid}
         const adminSnap = await getDoc(doc(db, 'admins', fbUser.uid));
         if (adminSnap.exists()) {
+          const adminDocData = adminSnap.data();
+          const userSnap = await getDoc(doc(db, 'users', fbUser.uid));
+          const userData = userSnap.exists() ? userSnap.data() : {};
           const adminData: User = {
             id: fbUser.uid,
             email: fbUser.email || '',
             role: 'admin',
             status: 'ACTIVE',
-            createdAt: adminSnap.data().createdAt || new Date().toISOString(),
+            createdAt: adminDocData.createdAt || userData.createdAt || new Date().toISOString(),
+            name: adminDocData.name || userData.name || fbUser.displayName || '',
+            bio: adminDocData.bio || userData.bio || '',
+            phone: adminDocData.phone || userData.phone || fbUser.phoneNumber || '',
           };
           setUserProfile(adminData);
           setShop(null);
@@ -183,6 +195,44 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const updateAdminProfile = async (data: { name?: string; bio?: string; phone?: string }) => {
+    if (!currentUser) throw new Error('No user is currently authenticated.');
+
+    if (data.name !== undefined) {
+      await updateProfile(currentUser, { displayName: data.name.trim() });
+    }
+
+    const updates: Record<string, any> = {
+      updatedAt: new Date().toISOString(),
+    };
+    if (data.name !== undefined) updates.name = data.name.trim();
+    if (data.bio !== undefined) updates.bio = data.bio.trim();
+    if (data.phone !== undefined) updates.phone = data.phone.trim();
+
+    // Persist to /admins/{uid}
+    await setDoc(doc(db, 'admins', currentUser.uid), updates, { merge: true });
+
+    // Persist to /users/{uid}
+    await setDoc(doc(db, 'users', currentUser.uid), updates, { merge: true });
+
+    // Update local state immediately
+    setUserProfile((prev) => (prev ? { ...prev, ...updates } : null));
+  };
+
+  const changeAdminPassword = async (currentPassword: string, newPassword: string) => {
+    if (!currentUser || !currentUser.email) {
+      throw new Error('No user is currently authenticated.');
+    }
+    if (!newPassword || newPassword.length < 6) {
+      throw new Error('New password must be at least 6 characters long.');
+    }
+
+    // Reauthenticate user to ensure valid session and prevent requires-recent-login error
+    const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+    await reauthenticateWithCredential(currentUser, credential);
+    await updatePassword(currentUser, newPassword);
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -199,6 +249,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         bootstrapAdmin,
         checkBootstrapStatus,
         refreshShop,
+        updateAdminProfile,
+        changeAdminPassword,
       }}
     >
       {children}

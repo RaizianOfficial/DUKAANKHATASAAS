@@ -15,10 +15,12 @@ import {
   Mail,
   Calendar,
   Layers,
+  User,
 } from 'lucide-react';
 import { ShopService } from '@/services/firebase/shop.service';
 import { AddShopModal } from './AddShopModal';
 import { ShopDetailModal } from './ShopDetailModal';
+import { AdminProfileModal } from './AdminProfileModal';
 import { useAuth } from '@/context/AuthContext';
 import type { Shop, ShopStatus } from '@/types';
 
@@ -34,6 +36,7 @@ export const AdminDashboard: React.FC = () => {
   // Modals
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [selectedShop, setSelectedShop] = useState<Shop | null>(null);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   useEffect(() => {
     const unsubscribe = ShopService.subscribeShops((allShops) => {
@@ -91,11 +94,26 @@ export const AdminDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:block text-right">
-              <p className="text-xs font-medium text-white">{userProfile?.email}</p>
-              <p className="text-[10px] text-zinc-500 font-mono">Platform Administrator</p>
-            </div>
+          <div className="flex items-center gap-2.5">
+            {/* Interactive Admin Profile Pill */}
+            <button
+              onClick={() => setIsProfileModalOpen(true)}
+              title="Click to view & edit Admin Profile"
+              className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 hover:border-white/20 text-left transition-all group"
+            >
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-500/20 to-blue-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-bold text-xs uppercase shadow-inner group-hover:scale-105 transition-transform">
+                {userProfile?.name ? userProfile.name.charAt(0).toUpperCase() : 'A'}
+              </div>
+              <div className="hidden sm:block text-left max-w-[170px] lg:max-w-[220px]">
+                <p className="text-xs font-semibold text-white group-hover:text-purple-300 transition-colors truncate">
+                  {userProfile?.name || userProfile?.email}
+                </p>
+                <p className="text-[10px] text-zinc-400 font-mono truncate">
+                  {userProfile?.bio || 'Platform Admin • Edit Bio'}
+                </p>
+              </div>
+            </button>
+
             <button
               onClick={() => logout()}
               title="Sign Out"
@@ -363,6 +381,12 @@ export const AdminDashboard: React.FC = () => {
         isOpen={Boolean(selectedShop)}
         onClose={() => setSelectedShop(null)}
         onStatusChanged={handleStatusChanged}
+      />
+
+      {/* Admin Profile & Password Modal */}
+      <AdminProfileModal
+        isOpen={isProfileModalOpen}
+        onClose={() => setIsProfileModalOpen(false)}
       />
     </div>
   );
