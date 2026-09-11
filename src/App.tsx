@@ -111,10 +111,15 @@ export const App: React.FC = () => {
   // 1. Loading Splash Screen
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-white flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-bg-base text-text-primary flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center space-y-4 animate-fade-in">
-          <div className="w-10 h-10 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-          <p className="text-xs font-mono text-zinc-400">Loading DukaanKhata...</p>
+          <img
+            src="/icons/icon-192.png"
+            alt="DukaanKhata"
+            className="w-14 h-14 rounded-2xl shadow-lg border border-border-subtle"
+          />
+          <div className="w-7 h-7 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin" />
+          <p className="text-xs font-mono text-text-secondary">Loading DukaanKhata...</p>
         </div>
       </div>
     );
@@ -274,7 +279,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white flex flex-col selection:bg-white/20">
+    <div className="min-h-screen bg-bg-base text-text-primary flex flex-col selection:bg-emerald-500/20">
       {/* PWA Install Notification */}
       <PwaInstallPrompt />
 
@@ -284,6 +289,7 @@ export const App: React.FC = () => {
         voiceEnabled={voiceEnabled}
         onToggleVoice={() => setVoiceEnabled(!voiceEnabled)}
         onOpenAssistant={() => setActiveTab('assistant')}
+        onOpenSettings={() => setActiveTab('settings')}
         onLogout={() => logout()}
       />
 
@@ -405,6 +411,7 @@ export const App: React.FC = () => {
         activeTab={activeTab}
         onChangeTab={setActiveTab}
         onOpenMore={() => setIsMoreSheetOpen(true)}
+        onQuickScan={() => setActiveTab('billing')}
       />
 
       {/* Mobile "More" Drawer */}

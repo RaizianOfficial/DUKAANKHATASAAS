@@ -62,32 +62,34 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white flex flex-col items-center justify-center p-4 selection:bg-white/20">
+    <div className="min-h-screen bg-bg-base text-text-primary flex flex-col items-center justify-center p-4 selection:bg-emerald-500/20">
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
-        <div className="w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-3xl" />
+        <div className="w-[500px] h-[500px] bg-emerald-500/[0.03] rounded-full blur-3xl" />
       </div>
 
       <div className="w-full max-w-md space-y-6 relative z-10 animate-fade-in">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-medium text-zinc-300 mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>A Product by <strong className="text-white font-semibold tracking-wider">RAIZIAN</strong></span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-elevated border border-border-subtle text-[11px] font-medium text-text-secondary mb-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>A Product by <strong className="text-text-primary font-semibold tracking-wider">RAIZIAN</strong></span>
           </div>
 
-          <div>
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/10 border border-white/15 shadow-xl shadow-white/5 mb-1">
-              <Store className="w-6 h-6 text-white stroke-[1.75]" />
-            </div>
+          <div className="flex justify-center">
+            <img
+              src="/icons/icon-192.png"
+              alt="DukaanKhata Icon"
+              className="w-16 h-16 rounded-2xl shadow-xl border border-border-subtle mb-1 object-cover"
+            />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center justify-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-text-primary flex items-center justify-center gap-2">
             <span>DukaanKhata</span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-zinc-200 font-medium">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-medium">
               by RAIZIAN
             </span>
           </h1>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-text-secondary">
             {showBootstrap
               ? 'Platform Setup • Create the Main Administrator'
               : 'Sign in to access your verified shop or admin dashboard'}

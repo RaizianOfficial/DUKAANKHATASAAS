@@ -32,7 +32,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   onChangeTab,
 }) => {
   return (
-    <aside className="hidden md:flex flex-col w-64 shrink-0 glass-surface border-r border-white/[0.08] min-h-[calc(100vh-61px)] p-4">
+    <aside className="hidden md:flex flex-col w-64 shrink-0 glass-surface border-r border-border-subtle min-h-[calc(100vh-61px)] p-4">
       <div className="space-y-1">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -43,18 +43,22 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
               onClick={() => onChangeTab(item.tab)}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-white text-black font-semibold shadow-md shadow-white/5'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
+                  ? 'bg-emerald-500 text-white font-bold shadow-md shadow-emerald-500/20'
+                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-elevated/60'
               }`}
             >
               <Icon
-                className={`w-4 h-4 stroke-[1.75] ${
-                  isActive ? 'text-black' : 'text-zinc-400'
+                className={`w-4 h-4 stroke-[2] ${
+                  isActive ? 'text-white' : 'text-text-secondary'
                 }`}
               />
               <span>{item.label}</span>
               {item.tab === 'assistant' && (
-                <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-zinc-300">
+                <span
+                  className={`ml-auto text-[10px] px-1.5 py-0.5 rounded-full ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-emerald-500/10 text-emerald-500'
+                  }`}
+                >
                   AI
                 </span>
               )}
@@ -64,20 +68,20 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
       </div>
 
       {/* Counter Quick Tip Card */}
-      <div className="mt-auto pt-4 border-t border-white/[0.08] space-y-3">
-        <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-xs">
-          <p className="font-semibold text-white mb-1 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Counter Shortcut
+      <div className="mt-auto pt-4 border-t border-border-subtle space-y-3">
+        <div className="p-3.5 rounded-2xl bg-bg-elevated/50 border border-border-subtle text-xs">
+          <p className="font-semibold text-text-primary mb-1 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Counter Voice Shortcut
           </p>
-          <p className="text-zinc-400 leading-relaxed text-[11px]">
-            Say or type <span className="text-zinc-200 font-mono">"Rahul ne 500 diye"</span> in the Assistant for instant payment entry.
+          <p className="text-text-secondary leading-relaxed text-[11px]">
+            Say or type <span className="text-text-primary font-mono font-medium">"Rahul ne 500 diye"</span> in the Assistant for instant payment entry.
           </p>
         </div>
 
         <div className="text-center">
-          <p className="text-[10px] text-zinc-500 font-medium tracking-wide">
-            DukaanKhata • by <span className="text-zinc-300 font-semibold tracking-wider">RAIZIAN</span>
+          <p className="text-[10px] text-text-muted font-medium tracking-wide">
+            DukaanKhata • by <span className="text-text-secondary font-semibold tracking-wider">RAIZIAN</span>
           </p>
         </div>
       </div>

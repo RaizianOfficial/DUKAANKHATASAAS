@@ -6,18 +6,18 @@ export default {
     extend: {
       colors: {
         bg: {
-          base: "#09090B",
-          surface: "#121215",
-          elevated: "#1E1E24",
+          base: "var(--bg-base)",
+          surface: "var(--bg-surface)",
+          elevated: "var(--bg-elevated)",
         },
         border: {
-          subtle: "rgba(255, 255, 255, 0.08)",
-          strong: "rgba(255, 255, 255, 0.18)",
+          subtle: "var(--border-subtle)",
+          strong: "var(--border-strong)",
         },
         text: {
-          primary: "#FFFFFF",
-          secondary: "#A1A1AA",
-          muted: "#71717A",
+          primary: "var(--text-primary)",
+          secondary: "var(--text-secondary)",
+          muted: "var(--text-muted)",
         },
       },
       borderRadius: {
@@ -36,6 +36,7 @@ export default {
       animation: {
         "fade-in": "fadeIn 0.2s ease-out",
         "slide-up": "slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+        "bounce-subtle": "bounceSubtle 2s infinite ease-in-out",
       },
       keyframes: {
         fadeIn: {
@@ -45,6 +46,10 @@ export default {
         slideUp: {
           "0%": { transform: "translateY(12px)", opacity: "0" },
           "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        bounceSubtle: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-4px)" },
         },
       },
     },

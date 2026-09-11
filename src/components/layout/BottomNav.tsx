@@ -1,124 +1,153 @@
 import React from 'react';
-import { LayoutDashboard, Receipt, BookOpen, Sparkles, MoreHorizontal } from 'lucide-react';
+import { Home, Receipt, BookOpen, ScanLine, LayoutGrid } from 'lucide-react';
 
-export type TabType = 'dashboard' | 'billing' | 'khata' | 'assistant' | 'customers' | 'products' | 'reports' | 'settings';
+export type TabType =
+  | 'dashboard'
+  | 'billing'
+  | 'khata'
+  | 'assistant'
+  | 'customers'
+  | 'products'
+  | 'reports'
+  | 'settings';
 
 interface BottomNavProps {
   activeTab: TabType;
   onChangeTab: (tab: TabType) => void;
   onOpenMore: () => void;
+  onQuickScan?: () => void;
 }
 
 export const BottomNav: React.FC<BottomNavProps> = ({
   activeTab,
   onChangeTab,
   onOpenMore,
+  onQuickScan,
 }) => {
   const isMoreTabActive = ['customers', 'products', 'reports', 'settings'].includes(activeTab);
+
+  const handleScanClick = () => {
+    if (onQuickScan) {
+      onQuickScan();
+    } else {
+      onChangeTab('billing');
+    }
+  };
 
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-white/[0.08] px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-border-subtle px-2 py-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
-      <div className="grid grid-cols-5 items-center max-w-md mx-auto">
-        {/* 1. Home / Dashboard */}
+      <div className="grid grid-cols-5 items-center max-w-md mx-auto relative">
+        {/* 1. Home */}
         <button
           onClick={() => onChangeTab('dashboard')}
-          className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all ${
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all ${
             activeTab === 'dashboard'
-              ? 'text-white font-semibold'
-              : 'text-zinc-500 hover:text-zinc-300'
+              ? 'text-emerald-500 font-bold'
+              : 'text-text-muted hover:text-text-secondary'
           }`}
         >
           <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-              activeTab === 'dashboard' ? 'bg-white/10 text-white' : ''
+            className={`w-9 h-9 rounded-2xl flex items-center justify-center transition-all ${
+              activeTab === 'dashboard'
+                ? 'bg-emerald-500/15 text-emerald-500'
+                : 'text-text-secondary'
             }`}
           >
-            <LayoutDashboard className="w-5 h-5 stroke-[1.75]" />
+            <Home className="w-5 h-5 stroke-[2]" />
           </div>
-          <span className="text-[10px] mt-0.5 tracking-tight">Home</span>
+          <span className="text-[10px] mt-0.5 tracking-tight font-medium">Home</span>
+          {activeTab === 'dashboard' && (
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-0.5" />
+          )}
         </button>
 
-        {/* 2. Billing */}
+        {/* 2. Bills */}
         <button
           onClick={() => onChangeTab('billing')}
-          className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all ${
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all ${
             activeTab === 'billing'
-              ? 'text-white font-semibold'
-              : 'text-zinc-500 hover:text-zinc-300'
+              ? 'text-emerald-500 font-bold'
+              : 'text-text-muted hover:text-text-secondary'
           }`}
         >
           <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-              activeTab === 'billing' ? 'bg-white/10 text-white' : ''
+            className={`w-9 h-9 rounded-2xl flex items-center justify-center transition-all ${
+              activeTab === 'billing'
+                ? 'bg-emerald-500/15 text-emerald-500'
+                : 'text-text-secondary'
             }`}
           >
-            <Receipt className="w-5 h-5 stroke-[1.75]" />
+            <Receipt className="w-5 h-5 stroke-[2]" />
           </div>
-          <span className="text-[10px] mt-0.5 tracking-tight">Bills</span>
+          <span className="text-[10px] mt-0.5 tracking-tight font-medium">Bills</span>
+          {activeTab === 'billing' && (
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-0.5" />
+          )}
         </button>
 
-        {/* 3. Assistant (Prominent Center Button) */}
-        <button
-          onClick={() => onChangeTab('assistant')}
-          className="flex flex-col items-center justify-center -mt-3.5 group"
-        >
-          <div
-            className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-200 ${
-              activeTab === 'assistant'
-                ? 'bg-white text-black shadow-white/20 scale-105'
-                : 'bg-[#1E1E24] border border-white/20 text-white hover:border-white/40 shadow-black/60'
-            }`}
+        {/* 3. Scan (Elevated Prominent Center Emerald Circle) */}
+        <div className="flex flex-col items-center justify-center -mt-5">
+          <button
+            onClick={handleScanClick}
+            aria-label="Scan Barcode or QR"
+            className="w-13 h-13 rounded-full bg-[#10B981] hover:bg-[#059669] text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 ring-4 ring-bg-base active:scale-95 transition-all p-3.5 group"
           >
-            <Sparkles className="w-6 h-6 stroke-[1.75]" />
-          </div>
-          <span
-            className={`text-[10px] mt-1 tracking-tight font-medium ${
-              activeTab === 'assistant' ? 'text-white' : 'text-zinc-400'
-            }`}
-          >
-            Assistant
+            <ScanLine className="w-6 h-6 stroke-[2.2] group-hover:scale-110 transition-transform" />
+          </button>
+          <span className="text-[10px] mt-1 tracking-tight font-medium text-emerald-500 dark:text-emerald-400">
+            Scan
           </span>
-        </button>
+        </div>
 
-        {/* 4. Khata / Ledger */}
+        {/* 4. Khata */}
         <button
           onClick={() => onChangeTab('khata')}
-          className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all ${
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all ${
             activeTab === 'khata'
-              ? 'text-white font-semibold'
-              : 'text-zinc-500 hover:text-zinc-300'
+              ? 'text-emerald-500 font-bold'
+              : 'text-text-muted hover:text-text-secondary'
           }`}
         >
           <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-              activeTab === 'khata' ? 'bg-white/10 text-white' : ''
+            className={`w-9 h-9 rounded-2xl flex items-center justify-center transition-all ${
+              activeTab === 'khata'
+                ? 'bg-emerald-500/15 text-emerald-500'
+                : 'text-text-secondary'
             }`}
           >
-            <BookOpen className="w-5 h-5 stroke-[1.75]" />
+            <BookOpen className="w-5 h-5 stroke-[2]" />
           </div>
-          <span className="text-[10px] mt-0.5 tracking-tight">Khata</span>
+          <span className="text-[10px] mt-0.5 tracking-tight font-medium">Khata</span>
+          {activeTab === 'khata' && (
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-0.5" />
+          )}
         </button>
 
         {/* 5. More */}
         <button
           onClick={onOpenMore}
-          className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all ${
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all ${
             isMoreTabActive
-              ? 'text-white font-semibold'
-              : 'text-zinc-500 hover:text-zinc-300'
+              ? 'text-emerald-500 font-bold'
+              : 'text-text-muted hover:text-text-secondary'
           }`}
         >
           <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-              isMoreTabActive ? 'bg-white/10 text-white' : ''
+            className={`w-9 h-9 rounded-2xl flex items-center justify-center transition-all ${
+              isMoreTabActive
+                ? 'bg-emerald-500/15 text-emerald-500'
+                : 'text-text-secondary'
             }`}
           >
-            <MoreHorizontal className="w-5 h-5 stroke-[1.75]" />
+            <LayoutGrid className="w-5 h-5 stroke-[2]" />
           </div>
-          <span className="text-[10px] mt-0.5 tracking-tight">More</span>
+          <span className="text-[10px] mt-0.5 tracking-tight font-medium">More</span>
+          {isMoreTabActive && (
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-0.5" />
+          )}
         </button>
       </div>
     </nav>
