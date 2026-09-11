@@ -74,13 +74,13 @@ export const PwaInstallPrompt: React.FC = () => {
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/icons/icon-192.png"
-              alt="DukaanKhata App"
+              alt="LEKHA App"
               className="w-10 h-10 rounded-xl shadow-md border border-white/10 shrink-0 object-cover"
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <p className="text-xs font-bold text-text-primary truncate">
-                  Install DukaanKhata
+                  Install LEKHA
                 </p>
                 <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-500 font-semibold">
                   Fast App

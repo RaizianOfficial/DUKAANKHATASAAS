@@ -175,13 +175,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="flex items-center gap-3">
             <img
               src="/icons/icon-192.png"
-              alt="DukaanKhata"
+              alt="LEKHA"
               className="w-11 h-11 rounded-xl shadow-md border border-border-subtle object-cover"
             />
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-text-primary text-sm">
-                  DukaanKhata Web App (PWA)
+                  LEKHA Web App (PWA)
                 </h3>
                 <span
                   className={`text-[10px] px-2 py-0.5 rounded-full font-semibold border ${
@@ -389,7 +389,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
             <h3 className="font-bold text-text-primary text-sm flex items-center gap-2">
               <Building2 className="w-4 h-4 text-emerald-500" />
-              <span>About DukaanKhata</span>
+              <span>About LEKHA</span>
             </h3>
             <span className="px-2.5 py-0.5 rounded-full bg-bg-elevated border border-border-subtle text-[11px] text-text-secondary font-medium">
               v2.5.0 PWA Web App
@@ -400,12 +400,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-bg-elevated/40 border border-border-subtle">
               <img
                 src="/icons/icon-96.png"
-                alt="DukaanKhata Icon"
+                alt="LEKHA Icon"
                 className="w-10 h-10 rounded-xl shadow border border-border-subtle shrink-0"
               />
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <p className="font-bold text-text-primary text-sm">DukaanKhata</p>
+                  <p className="font-bold text-text-primary text-sm">LEKHA</p>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 font-semibold">
                     Production PWA
                   </span>

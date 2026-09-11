@@ -79,12 +79,12 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
           <div className="flex justify-center">
             <img
               src="/icons/icon-192.png"
-              alt="DukaanKhata Icon"
+              alt="LEKHA Icon"
               className="w-16 h-16 rounded-2xl shadow-xl border border-border-subtle mb-1 object-cover"
             />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-text-primary flex items-center justify-center gap-2">
-            <span>DukaanKhata</span>
+            <span>LEKHA</span>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-medium">
               by RAIZIAN
             </span>

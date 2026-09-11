@@ -145,7 +145,7 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
           </button>
 
           <p className="text-center text-[10px] text-text-muted tracking-wide font-medium">
-            DukaanKhata • Engineered by <strong className="text-text-secondary font-semibold">RAIZIAN</strong>
+            LEKHA • Engineered by <strong className="text-text-secondary font-semibold">RAIZIAN</strong>
           </p>
         </div>
       </div>

@@ -15,9 +15,9 @@ export default defineConfig({
         'icons/*.png',
       ],
       manifest: {
-        name: 'DukaanKhata — Smart Digital Khata & Billing',
-        short_name: 'DukaanKhata',
-        description: 'Next-Gen Digital Khata, Fast Cash Memos, and Shop Assistant for Indian Retailers',
+        name: 'LEKHA — Smart Digital Khata & Billing',
+        short_name: 'LEKHA',
+        description: 'LEKHA — Next-Gen Digital Khata, Fast Cash Memos, and Shop Assistant for Indian Retailers',
         theme_color: '#09090B',
         background_color: '#09090B',
         display: 'standalone',

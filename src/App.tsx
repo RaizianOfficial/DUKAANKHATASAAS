@@ -115,11 +115,11 @@ export const App: React.FC = () => {
         <div className="flex flex-col items-center space-y-4 animate-fade-in">
           <img
             src="/icons/icon-192.png"
-            alt="DukaanKhata"
+            alt="LEKHA"
             className="w-14 h-14 rounded-2xl shadow-lg border border-border-subtle"
           />
           <div className="w-7 h-7 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin" />
-          <p className="text-xs font-mono text-text-secondary">Loading DukaanKhata...</p>
+          <p className="text-xs font-mono text-text-secondary">Loading LEKHA...</p>
         </div>
       </div>
     );

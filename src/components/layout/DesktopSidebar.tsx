@@ -81,7 +81,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
 
         <div className="text-center">
           <p className="text-[10px] text-text-muted font-medium tracking-wide">
-            DukaanKhata • by <span className="text-text-secondary font-semibold tracking-wider">RAIZIAN</span>
+            LEKHA • by <span className="text-text-secondary font-semibold tracking-wider">RAIZIAN</span>
           </p>
         </div>
       </div>

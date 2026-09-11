@@ -94,7 +94,7 @@ Glass surfaces must feel physical, translucent, and never murky.
   5. **More** (`Grid` / `MoreHorizontal`).
 - **PWA Capabilities**:
   - Installable via browser standard prompt (`beforeinstallprompt`) and custom floating banner.
-  - Settings screen one-tap "Install DukaanKhata to Home Screen".
+  - Settings screen one-tap "Install LEKHA to Home Screen".
   - Dedicated iOS Safari "Add to Home Screen" visual guide.
   - High-resolution icons (`192x192`, `512x512`, `apple-touch-icon`).
 

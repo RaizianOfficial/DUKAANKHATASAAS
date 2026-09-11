@@ -152,7 +152,7 @@ export const CashMemoModal: React.FC<CashMemoModalProps> = ({
           {/* Footer Note */}
           <div className="text-center pt-2 border-t border-dashed border-zinc-300 text-[9px] text-zinc-600 leading-tight">
             <p>{shop.memoNotes || 'Thank you for your visit!'}</p>
-            <p className="mt-0.5 text-[8px] text-zinc-400">Powered by DukaanKhata</p>
+            <p className="mt-0.5 text-[8px] text-zinc-400">Powered by LEKHA</p>
           </div>
         </div>
 
