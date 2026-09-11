@@ -17,6 +17,7 @@ import { ReportsView } from '@/components/reports/ReportsView';
 import { AssistantView } from '@/components/assistant/AssistantView';
 import { SettingsView } from '@/components/settings/SettingsView';
 import { CashMemoModal } from '@/components/billing/CashMemoModal';
+import { BillScannerModal } from '@/components/scanner/BillScannerModal';
 import { PwaInstallPrompt } from '@/components/pwa/PwaInstallPrompt';
 
 import { CustomerService } from '@/services/firebase/customer.service';
@@ -59,6 +60,9 @@ export const App: React.FC = () => {
 
   // Active Cash Memo Modal
   const [activeMemoBill, setActiveMemoBill] = useState<Bill | null>(null);
+
+  // Active Bill QR Scanner Modal
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
 
   // Voice feedback
   const [voiceEnabled, setVoiceEnabled] = useState<boolean>(true);
@@ -411,7 +415,7 @@ export const App: React.FC = () => {
         activeTab={activeTab}
         onChangeTab={setActiveTab}
         onOpenMore={() => setIsMoreSheetOpen(true)}
-        onQuickScan={() => setActiveTab('billing')}
+        onQuickScan={() => setIsScannerOpen(true)}
       />
 
       {/* Mobile "More" Drawer */}
@@ -428,6 +432,23 @@ export const App: React.FC = () => {
         bill={activeMemoBill}
         shop={currentShop}
         onClose={() => setActiveMemoBill(null)}
+      />
+
+      {/* Bill QR Scanner Modal */}
+      <BillScannerModal
+        isOpen={isScannerOpen}
+        onClose={() => setIsScannerOpen(false)}
+        bills={bills}
+        onSelectBill={(scannedBill) => {
+          setIsScannerOpen(false);
+          setActiveMemoBill(scannedBill);
+          if (voiceEnabled) {
+            VoiceService.speak(
+              `Bill number ${scannedBill.billNumber} mil gaya hai. Total amount ${Math.round(scannedBill.grandTotal)} rupaye hai.`,
+              true
+            );
+          }
+        }}
       />
     </div>
   );
